@@ -28,12 +28,7 @@ const FS_SOURCE = `
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
   }
 
-  vec2 hash2(vec2 p) {
-    p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
-    return fract(sin(p) * 43758.5453);
-  }
-
-  float vnoise(vec2 p) {
+  float noise(vec2 p) {
     vec2 i = floor(p);
     vec2 f = fract(p);
     f = f * f * (3.0 - 2.0 * f);
@@ -45,105 +40,157 @@ const FS_SOURCE = `
     ) * 2.0 - 1.0;
   }
 
-  vec2 metaball(vec2 p, float time) {
-    vec2 i = floor(p);
-    vec2 f = fract(p);
+  float blobInfluence(vec2 p, vec2 center, vec2 stretch, float radius) {
+    vec2 d = (p - center) / stretch;
+    float r2 = dot(d, d) / (radius * radius);
+    float influence = max(0.0, 1.0 - r2);
+    return influence * influence * influence;
+  }
 
+  vec2 risingLayer(vec2 p, float time, float seed, float xRange, float yStart, float ySpan) {
     float sum = 0.0;
     float accentSum = 0.0;
 
-    for (int y = -1; y <= 1; y++) {
-      for (int x = -1; x <= 1; x++) {
-        vec2 neighbor = vec2(float(x), float(y));
-        vec2 cellId = i + neighbor;
-        vec2 point = hash2(cellId);
+    for (int i = 0; i < 13; i++) {
+      float fi = float(i);
+      float id = fi + seed * 37.17;
 
-        point = 0.5 + 0.4 * sin(time * 0.3 + 6.28 * point);
-        vec2 diff = neighbor + point - f;
-        float r2 = dot(diff, diff);
+      float phase = hash(vec2(id, seed + 0.7));
+      float speed = mix(0.22, 0.56, hash(vec2(id, seed + 1.9)));
+      float yPos = yStart + mod(phase * ySpan + time * speed, ySpan);
 
-        float influence = max(0.0, 1.0 - r2);
-        float contrib = influence * influence * influence;
-        sum += contrib;
+      float xCenter = mix(-xRange, xRange, hash(vec2(id, seed + 3.3)));
+      float wobbleFreq = mix(0.45, 1.6, hash(vec2(id, seed + 4.7)));
+      float wobbleAmp = xRange * mix(0.03, 0.16, hash(vec2(id, seed + 6.1)));
+      xCenter += sin(time * wobbleFreq + phase * 6.28318) * wobbleAmp;
 
-        float isAccent = step(0.92, hash(cellId + 0.5));
-        float blobDelay = hash(cellId + 0.7) * 0.75;
-        float blobVisible = smoothstep(blobDelay, blobDelay + 0.25, u_hover);
-        accentSum += contrib * isAccent * blobVisible;
-      }
+      float radius = mix(0.095, 0.24, hash(vec2(id, seed + 8.2)));
+      vec2 stretch = vec2(1.0, mix(0.9, 1.35, hash(vec2(id, seed + 9.7))));
+
+      float contrib = blobInfluence(p, vec2(xCenter, yPos), stretch, radius);
+      sum += contrib;
+
+      float isAccent = step(0.88, hash(vec2(id, seed + 12.4)));
+      float blobDelay = hash(vec2(id, seed + 15.1)) * 0.78;
+      float blobVisible = smoothstep(blobDelay, blobDelay + 0.24, u_hover);
+      accentSum += contrib * isAccent * blobVisible;
     }
 
     float accentWeight = sum > 0.0 ? accentSum / sum : 0.0;
     return vec2(sum, accentWeight);
   }
 
-  vec2 warpCoords(vec2 p, float time) {
-    float warp1 = vnoise(p * 0.5 + time * 0.05);
-    float warp2 = vnoise(p * 0.3 - time * 0.03 + 100.0);
-    return p + vec2(warp1, warp2) * 0.4;
+  float coolingLayer(vec2 p, float time, float seed) {
+    float sum = 0.0;
+
+    for (int i = 0; i < 10; i++) {
+      float fi = float(i);
+      float id = fi + seed * 19.3;
+
+      float phase = hash(vec2(id, seed + 1.0));
+      float speed = mix(0.13, 0.35, hash(vec2(id, seed + 2.4)));
+      float yPos = -0.3 + mod(phase * 3.1 - time * speed + 3.1, 3.1);
+
+      float side = mix(-1.0, 1.0, step(0.5, hash(vec2(id, seed + 4.2))));
+      float xCenter = side * mix(0.46, 1.04, hash(vec2(id, seed + 5.8)));
+      float wobble = sin(time * mix(0.35, 1.1, hash(vec2(id, seed + 7.1))) + phase * 6.28318);
+      xCenter += wobble * 0.06;
+
+      float radius = mix(0.06, 0.16, hash(vec2(id, seed + 8.6)));
+      vec2 stretch = vec2(1.0, mix(0.74, 1.08, hash(vec2(id, seed + 10.3))));
+
+      sum += blobInfluence(p, vec2(xCenter, yPos), stretch, radius);
+    }
+
+    return sum;
   }
 
   void main() {
-    float scale = 0.0133;
-    vec2 p = gl_FragCoord.xy * scale;
+    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+    float y = mix(uv.y, 1.0 - uv.y, u_fadeTop);
 
-    vec3 lightBright = vec3(0.10, 0.42, 0.70);
-    vec3 lightDark = vec3(0.04, 0.22, 0.44);
-    vec3 lightPageBg = vec3(1.0, 1.0, 1.0);
+    vec2 chamber = vec2((uv.x - 0.5) * 2.45, y * 2.85 - 0.24);
 
-    vec3 darkBright = vec3(0.32, 0.55, 0.82);
-    vec3 darkDark = vec3(0.12, 0.24, 0.40);
-    vec3 darkPageBg = vec3(0.106, 0.192, 0.337);
+    vec3 lightBgTop = vec3(0.2, 0.06, 0.12);
+    vec3 lightBgBottom = vec3(0.05, 0.01, 0.03);
 
-    vec3 lightAccent = vec3(0.804, 0.055, 0.055);
-    vec3 darkAccent = vec3(1.0, 0.4, 0.4);
+    vec3 darkBgTop = vec3(0.14, 0.03, 0.1);
+    vec3 darkBgBottom = vec3(0.02, 0.0, 0.02);
 
-    vec3 bright = mix(lightBright, darkBright, u_isDark);
-    vec3 dark = mix(lightDark, darkDark, u_isDark);
-    vec3 pageBg = mix(lightPageBg, darkPageBg, u_isDark);
-    vec3 accent = mix(lightAccent, darkAccent, u_isDark);
+    vec3 lightLavaShadow = vec3(0.38, 0.06, 0.03);
+    vec3 lightLavaCore = vec3(0.94, 0.32, 0.06);
+    vec3 lightLavaHot = vec3(1.0, 0.8, 0.35);
 
-    float baseHeight = 50.0 * u_dpr;
-    float waveAmplitude = 25.0 * u_dpr;
-    float xCoord = gl_FragCoord.x / u_dpr;
-    float boundary = baseHeight;
+    vec3 darkLavaShadow = vec3(0.28, 0.04, 0.03);
+    vec3 darkLavaCore = vec3(1.0, 0.39, 0.13);
+    vec3 darkLavaHot = vec3(1.0, 0.86, 0.46);
 
-    boundary += vnoise(vec2(xCoord * 0.008, u_time * 0.08)) * waveAmplitude;
-    boundary += vnoise(vec2(xCoord * 0.02, u_time * 0.04 + 50.0)) * waveAmplitude * 0.4;
+    vec3 lightAccent = vec3(1.0, 0.28, 0.64);
+    vec3 darkAccent = vec3(1.0, 0.38, 0.73);
 
-    float pixelY = mix(gl_FragCoord.y, u_resolution.y - gl_FragCoord.y, u_fadeTop);
-    float distToBoundary = pixelY - boundary;
+    vec3 bgTop = mix(lightBgTop, darkBgTop, u_isDark);
+    vec3 bgBottom = mix(lightBgBottom, darkBgBottom, u_isDark);
 
-    float wallRange = 40.0 * u_dpr;
-    float wallInfluence = smoothstep(wallRange, 0.0, distToBoundary) * 0.25;
+    vec3 lavaShadow = mix(lightLavaShadow, darkLavaShadow, u_isDark);
+    vec3 lavaCore = mix(lightLavaCore, darkLavaCore, u_isDark);
+    vec3 lavaHot = mix(lightLavaHot, darkLavaHot, u_isDark);
+    vec3 accentColor = mix(lightAccent, darkAccent, u_isDark);
 
-    vec2 p1 = p * 0.7 + vec2(u_time * 0.02, u_time * 0.015);
-    vec2 meta1 = metaball(warpCoords(p1, u_time * 0.6), u_time * 0.6);
-    float field1 = meta1.x + wallInfluence;
-    float accent1 = meta1.y;
+    vec2 riseA = risingLayer(chamber, u_time * 0.64, 1.7, 1.05, -0.36, 3.25);
+    vec2 riseB = risingLayer(chamber + vec2(0.06, 0.16), u_time * 0.49, 6.3, 0.92, -0.42, 3.3);
+    vec2 riseC = risingLayer(chamber * vec2(1.02, 1.08), u_time * 0.37, 12.7, 0.82, -0.46, 3.35);
 
-    vec2 p2 = p + vec2(u_time * 0.06, -u_time * 0.02);
-    vec2 meta2 = metaball(warpCoords(p2 + 100.0, u_time), u_time);
-    float field2 = meta2.x + wallInfluence;
-    float accent2 = meta2.y;
+    float coolDrops = coolingLayer(chamber, u_time * 0.5, 9.2);
 
-    float taperRange = 30.0 * u_dpr;
-    float taper = smoothstep(-taperRange, 0.0, distToBoundary);
-    field1 *= taper;
-    field2 *= taper;
+    float heaterPulse = exp(-9.6 * y) * (0.55 + 0.45 * sin(u_time * 3.1 + chamber.x * 6.8));
 
-    float aaWidth = 0.005 / max(u_dpr, 1.0);
-    float blend1 = smoothstep(0.92 - aaWidth, 0.92 + aaWidth, field1);
-    float blend2 = smoothstep(0.95 - aaWidth, 0.95 + aaWidth, field2);
+    float field = riseA.x * 0.93 + riseB.x * 0.74 + riseC.x * 0.58;
+    field += coolDrops * 0.24;
+    field += heaterPulse * 0.24;
 
-    float isAccent1 = step(0.5, accent1);
-    float isAccent2 = step(0.5, accent2);
+    float sideMask = smoothstep(1.2, 0.3, abs(chamber.x));
+    field *= mix(0.46, 1.0, sideMask);
 
-    vec3 dark1 = mix(dark, accent, isAccent1 * u_hover);
-    vec3 bright2 = mix(bright, accent, isAccent2 * u_hover);
+    float topCool = 1.0 - smoothstep(0.72, 0.96, y);
+    float bottomMask = smoothstep(0.0, 0.12, y);
+    field *= bottomMask * topCool;
 
-    vec3 color = mix(pageBg, dark1, blend1);
-    color = mix(color, bright2, blend2);
+    field += smoothstep(0.0, 0.2, y) * 0.04 * sin(u_time * 4.0 + chamber.x * 13.0);
+
+    float aaWidth = 0.006 / max(u_dpr, 1.0);
+
+    float blobMask = smoothstep(0.63 - aaWidth, 0.63 + aaWidth, field);
+    float coreMask = smoothstep(0.9 - aaWidth, 0.9 + aaWidth, field);
+    float hotMask = smoothstep(1.17 - aaWidth, 1.17 + aaWidth, field);
+
+    float glowMask = smoothstep(0.34, 0.82, field) * (1.0 - blobMask);
+
+    vec3 bg = mix(bgBottom, bgTop, pow(y, 0.72));
+    float grain = noise(vec2(uv.x * 16.0, y * 12.0 + u_time * 0.13));
+    bg += grain * 0.02;
+
+    float thermal = clamp((0.42 - y) * 1.55 + coreMask * 0.5 + hotMask * 0.35, 0.0, 1.0);
+
+    vec3 lava = mix(lavaShadow, lavaCore, coreMask);
+    lava = mix(lava, lavaHot, hotMask);
+    lava = mix(lava, lavaHot, thermal * 0.55);
+
+    float accent = max(riseA.y, max(riseB.y, riseC.y));
+    float accentMask = step(0.5, accent) * u_hover;
+    lava = mix(lava, accentColor, accentMask * (0.25 + 0.75 * hotMask));
+
+    vec3 color = mix(bg, lava, blobMask);
+
+    vec3 glowColor = mix(lavaCore, lavaHot, 0.72);
+    color += glowColor * glowMask * (0.8 + 0.35 * u_hover);
+
+    float flareLeft = exp(-85.0 * pow(uv.x - 0.1, 2.0));
+    float flareRight = exp(-130.0 * pow(uv.x - 0.88, 2.0));
+    float glassFlares = (flareLeft + flareRight * 0.65) * (0.28 + (1.0 - y) * 0.22);
+    color += vec3(1.0, 0.63, 0.35) * glassFlares * 0.12;
+
+    float vignette = smoothstep(1.22, 0.24, length((uv - 0.5) * vec2(1.6, 1.02)));
+    color *= mix(0.8, 1.0, vignette);
 
     gl_FragColor = vec4(color, 1.0);
   }
@@ -242,7 +289,7 @@ export default function HeaderWaterEffect() {
     let isPageVisible = !document.hidden;
     let isCanvasVisible = true;
 
-    let startTime = performance.now();
+    const startTime = performance.now();
     let lastFrameTime = 0;
     let currentDpr = window.devicePixelRatio;
     let animationFrame = 0;
@@ -348,7 +395,7 @@ export default function HeaderWaterEffect() {
   }, []);
 
   return (
-    <div className="header-image" ref={containerRef}>
+    <div className="header-image header-image--lava" ref={containerRef}>
       <canvas id="header-canvas" ref={canvasRef} />
     </div>
   );

@@ -11,3 +11,47 @@
 - Updated `index.html` and `styles.css` for React mount + same visual behavior.
 - Added `.gitignore` (`node_modules/`, `dist/`, `.DS_Store`).
 - Installed dependencies with `pnpm`; validated with `pnpm build` and Playwright screenshot.
+
+## session-2026-02-23T15:58:36+01:00
+- Restyled header animation shader to lava-lamp aesthetic (`src/components/HeaderWaterEffect.jsx`).
+- Updated theme palette and page/header treatment for retro warm glow (`styles.css`).
+- Updated copy in `src/App.jsx` to reflect lava-lamp interaction.
+- Validated with `pnpm build`.
+
+## session-2026-02-23T16:12:44+01:00
+- Reworked shader motion model from noise drift to explicit lava-lamp convection loops in `src/components/HeaderWaterEffect.jsx`.
+- Added rising blob layers, descending cooling blobs, heater pulse, and tube/cap constraints so movement reads as lava, not water.
+- Kept hover accent behavior; now tied to rising hot pockets.
+- Validated with `pnpm build` and Playwright screenshot.
+
+## session-2026-02-23T16:15:29+01:00
+- Tuned lava blob scale/motion in `src/components/HeaderWaterEffect.jsx` to smaller pieces (smaller radii, higher thresholds, reduced merging).
+- Increased micro-bubble count and adjusted convection speeds/wobble for finer movement.
+- Tightened header height in `styles.css` from `170px` to `150px` (mobile `118px` -> `100px`).
+- Validated with `pnpm build` and updated screenshot.
+
+## session-2026-02-23T16:17:19+01:00
+- Increased lava header band height in `styles.css` from `150px` to `210px` for better proportions.
+- Increased mobile header height from `100px` to `132px`.
+- Rebalanced inset shadow depth to fit taller header.
+- Validated with `pnpm build` and updated screenshot.
+
+## session-2026-02-23T16:29:22+01:00
+- Reworked app into an animation concept lab with one hash-addressable page/state per idea (`src/App.jsx`, `styles.css`).
+- Added shared `useRafCanvas` hook for throttled canvas animation, resize handling, visibility pause, and optional pointer tracking (`src/hooks/useRafCanvas.js`).
+- Added nine new effect components: ferrofluid, neon plasma, ink water, molten metal, aurora ribbon, topographic dunes, pixel goo, bioluminescent plankton, heat haze (`src/effects/*.jsx`).
+- Kept/refit existing lava-lamp effect as concept #1.
+- Validated with `pnpm build` and Playwright screenshots (`/tmp/lucumr-ideas-default.png`, `/tmp/lucumr-ideas-pixel.png`).
+
+## session-2026-02-23T16:33:17+01:00
+- Added explicit "Lucumr Original Water Header" page/state to concept lab (`#lucumr-original`) in `src/App.jsx`.
+- Added `src/effects/LucumrOriginalEffect.jsx` as a direct React/WebGL port of the original copied shader animation.
+- Kept lava effect as separate page and scoped lava-specific panel styling (`src/components/HeaderWaterEffect.jsx`, `styles.css`).
+- Fixed stage sizing in `styles.css` (`min-height` -> explicit `height`) so wrapped WebGL header effects render full panel.
+- Updated concept count copy and validated with `pnpm build` + screenshot.
+
+## session-2026-02-23T16:44:28+01:00
+- Added 4 new concept pages/states in `src/App.jsx`: `#chromatic-caustics`, `#circuit-pulse`, `#rain-window`, `#star-warp`.
+- Added new effect components: `ChromaticCausticsEffect.jsx`, `CircuitPulseEffect.jsx`, `RainWindowEffect.jsx`, `StarWarpEffect.jsx`.
+- Updated navigation panel behavior in `styles.css` with internal scroll for long concept lists (`max-height` + `overflow`).
+- Validated with `pnpm build` and Playwright screenshots for all four new routes.

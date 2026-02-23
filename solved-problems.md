@@ -21,3 +21,80 @@
   - Kept theme switching in `src/App.jsx` (light/dark/system).
 - **Files:** `package.json`, `vite.config.js`, `index.html`, `src/main.jsx`, `src/App.jsx`, `src/components/HeaderWaterEffect.jsx`, `styles.css`
 - **Validation commands:** `pnpm build`; `npx playwright screenshot http://127.0.0.1:4173 /tmp/lucumr-react.png`
+
+## 2026-02-23 — Shift header from water look to lava lamp
+- **Problem:** Animation still read as ocean/water; needed distinct lava-lamp vibe.
+- **Root cause:** Original shader palette/motion emphasized cool wave boundary and water pooling behavior.
+- **Solution:**
+  - Reworked fragment shader color system to warm magma palette.
+  - Added convection-style drift, pooled floor bias, glow halo, and tube-like edge shaping.
+  - Kept hover accent mechanic, restyled to neon pink superheat accents.
+  - Adjusted page/header CSS to match retro lava-lamp mood.
+- **Files:** `src/components/HeaderWaterEffect.jsx`, `styles.css`, `src/App.jsx`
+- **Validation commands:** `pnpm build`
+
+## 2026-02-23 — Make lava effect motion visibly non-water
+- **Problem:** Visual feedback: effect looked recolored but motion still felt like original water shader.
+- **Root cause:** Motion was still dominated by domain-noise drift, not lamp-like vertical convection cycles.
+- **Solution:**
+  - Replaced shader motion core with explicit blob trajectories.
+  - Added multiple rising metaball layers with per-blob speed/wobble/size.
+  - Added descending side cooling blobs and bottom heater pulse.
+  - Added stronger tube/cap constraints so blobs detach, rise, cool, and recirculate.
+- **Files:** `src/components/HeaderWaterEffect.jsx`
+- **Validation commands:** `pnpm build`; `npx playwright screenshot http://127.0.0.1:4173 /tmp/lucumr-lava2.png`
+
+## 2026-02-23 — Reduce blob size and overall header scale
+- **Problem:** User feedback: lava pieces too large; overall sizing felt off.
+- **Root cause:** Blob radius range and field thresholds produced too much merging; header container height too tall.
+- **Solution:**
+  - Reduced blob radii and vertical stretch in rising/cooling layers.
+  - Increased bubble count while reducing per-bubble mass.
+  - Raised field thresholds + lowered heater/cooling influence to prevent giant merged chunks.
+  - Reduced header band height (`150px`, mobile `100px`).
+- **Files:** `src/components/HeaderWaterEffect.jsx`, `styles.css`
+- **Validation commands:** `pnpm build`; `npx playwright screenshot http://127.0.0.1:4173 /tmp/lucumr-lava-smaller.png`
+
+## 2026-02-23 — Increase header band height after visual feedback
+- **Problem:** After size reduction, the overall header strip looked too compressed/ugly.
+- **Root cause:** Vertical canvas area was too short to let the new smaller blobs read cleanly.
+- **Solution:**
+  - Increased desktop header height to `210px`.
+  - Increased mobile header height to `132px`.
+  - Adjusted inset shadows to match new vertical depth.
+- **Files:** `styles.css`
+- **Validation commands:** `pnpm build`; `npx playwright screenshot http://127.0.0.1:4173 /tmp/lucumr-lava-taller.png`
+
+## 2026-02-23 — Build one page per animation idea
+- **Problem:** Needed separate pages/views for each animation concept instead of single effect iteration.
+- **Root cause:** Existing app focused on one animation + iterative tweaks; no concept switching architecture.
+- **Solution:**
+  - Rebuilt app shell as a concept lab with a left nav and one active concept panel.
+  - Added hash-addressable pages (`#lava-lamp`, `#ferrofluid`, etc.) so each idea has its own direct URL.
+  - Introduced shared canvas runtime hook (`useRafCanvas`) for consistent lifecycle/perf behavior.
+  - Implemented 9 additional animated canvases and kept lava-lamp as concept #1.
+- **Files:** `src/App.jsx`, `src/hooks/useRafCanvas.js`, `src/effects/*.jsx`, `styles.css`
+- **Validation commands:** `pnpm build`; `npx playwright screenshot http://127.0.0.1:4173 /tmp/lucumr-ideas-default.png`; `npx playwright screenshot http://127.0.0.1:4173/#pixel-goo /tmp/lucumr-ideas-pixel.png`
+
+## 2026-02-23 — Add dedicated page for original copied animation
+- **Problem:** Concept lab lacked a dedicated page for the original lucumr animation that kicked off the exercise.
+- **Root cause:** Lava-lamp variant replaced the initial effect in the main slot; no separate original component existed.
+- **Solution:**
+  - Added `LucumrOriginalEffect.jsx` with the original shader logic/hover behavior.
+  - Added new hash page `#lucumr-original` as first concept in `App.jsx`.
+  - Scoped lava panel styling to `header-image--lava` so original panel stays visually neutral.
+  - Switched stage sizing from `min-height` to explicit `height` so wrapped header components fill the panel and actually render visibly.
+- **Files:** `src/effects/LucumrOriginalEffect.jsx`, `src/App.jsx`, `src/components/HeaderWaterEffect.jsx`, `styles.css`
+- **Validation commands:** `pnpm build`; `npx playwright screenshot http://127.0.0.1:4173/#lucumr-original /tmp/lucumr-ideas-original.png`
+
+## 2026-02-23 — Expand concept lab with more pages
+- **Problem:** Needed additional concept pages beyond the initial set.
+- **Root cause:** Idea catalog too small for comparative exploration and iteration.
+- **Solution:**
+  - Added `#chromatic-caustics` (pool-light ribbons + drifting light wells).
+  - Added `#circuit-pulse` (animated pulse lanes on bent grid).
+  - Added `#rain-window` (rain streaks + neon city bokeh).
+  - Added `#star-warp` (depth starfield with pointer-steered vanishing point).
+  - Extended nav list and enabled internal nav scroll to keep UX usable with longer list.
+- **Files:** `src/App.jsx`, `src/effects/ChromaticCausticsEffect.jsx`, `src/effects/CircuitPulseEffect.jsx`, `src/effects/RainWindowEffect.jsx`, `src/effects/StarWarpEffect.jsx`, `styles.css`
+- **Validation commands:** `pnpm build`; `npx playwright screenshot http://127.0.0.1:4173/#chromatic-caustics /tmp/lucumr-ideas-caustics.png`; `npx playwright screenshot http://127.0.0.1:4173/#circuit-pulse /tmp/lucumr-ideas-circuit.png`; `npx playwright screenshot http://127.0.0.1:4173/#rain-window /tmp/lucumr-ideas-rain.png`; `npx playwright screenshot http://127.0.0.1:4173/#star-warp /tmp/lucumr-ideas-warp.png`

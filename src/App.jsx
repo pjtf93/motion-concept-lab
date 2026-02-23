@@ -1,60 +1,194 @@
 import { useEffect, useState } from "react";
 import HeaderWaterEffect from "./components/HeaderWaterEffect.jsx";
+import AuroraRibbonEffect from "./effects/AuroraRibbonEffect.jsx";
+import BioluminescentEffect from "./effects/BioluminescentEffect.jsx";
+import ChromaticCausticsEffect from "./effects/ChromaticCausticsEffect.jsx";
+import CircuitPulseEffect from "./effects/CircuitPulseEffect.jsx";
+import FerrofluidEffect from "./effects/FerrofluidEffect.jsx";
+import HeatHazeEffect from "./effects/HeatHazeEffect.jsx";
+import InkWaterEffect from "./effects/InkWaterEffect.jsx";
+import LucumrOriginalEffect from "./effects/LucumrOriginalEffect.jsx";
+import MoltenMetalEffect from "./effects/MoltenMetalEffect.jsx";
+import NeonPlasmaEffect from "./effects/NeonPlasmaEffect.jsx";
+import PixelGooEffect from "./effects/PixelGooEffect.jsx";
+import RainWindowEffect from "./effects/RainWindowEffect.jsx";
+import StarWarpEffect from "./effects/StarWarpEffect.jsx";
+import TopographicDunesEffect from "./effects/TopographicDunesEffect.jsx";
 
-const THEMES = ["light", "dark", "system"];
+const IDEAS = [
+  {
+    id: "lucumr-original",
+    title: "Lucumr Original Water Header",
+    blurb: "Direct React port of the original blue metaball header we copied from lucumr.",
+    tip: "Hover panel to trigger the original red accent blobs.",
+    Component: LucumrOriginalEffect,
+  },
+  {
+    id: "lava-lamp",
+    title: "Glass-Tube Lava Lamp",
+    blurb: "Slow convection blobs with heater pulse + hover superheat accents.",
+    tip: "Hover the panel to trigger hot pink pockets.",
+    Component: HeaderWaterEffect,
+  },
+  {
+    id: "ferrofluid",
+    title: "Ferrofluid Magnet Drift",
+    blurb: "Dark metallic droplets that chain and snap toward a moving magnetic attractor.",
+    tip: "Move the pointer through the field to bend the fluid.",
+    Component: FerrofluidEffect,
+  },
+  {
+    id: "neon-plasma",
+    title: "Neon Plasma Field",
+    blurb: "Additive glowing blobs in layered wave orbits with subtle scanline texture.",
+    tip: "Passive loop; best seen on darker screens.",
+    Component: NeonPlasmaEffect,
+  },
+  {
+    id: "ink-water",
+    title: "Ink in Water",
+    blurb: "Dual ink emitters dropping translucent plumes that diffuse and curl.",
+    tip: "Watch for plume folding where streams overlap.",
+    Component: InkWaterEffect,
+  },
+  {
+    id: "molten-metal",
+    title: "Molten Metal River",
+    blurb: "Viscous orange river with flowing highlights and occasional hot sparks.",
+    tip: "Observe edge turbulence where top/bottom curves shear.",
+    Component: MoltenMetalEffect,
+  },
+  {
+    id: "aurora-ribbon",
+    title: "Aurora Ribbon",
+    blurb: "Multi-band polar light ribbons sweeping over a night sky silhouette.",
+    tip: "Look at the overlap zones: that’s additive color blending.",
+    Component: AuroraRibbonEffect,
+  },
+  {
+    id: "topographic-dunes",
+    title: "Topographic Dunes",
+    blurb: "Contour-line landscape with layered parallax drift and warm sand shading.",
+    tip: "Fine line density intentionally increases with depth.",
+    Component: TopographicDunesEffect,
+  },
+  {
+    id: "pixel-goo",
+    title: "Pixel Goo (Retro)",
+    blurb: "Low-res metaball simulation rendered into chunky pixel blocks.",
+    tip: "Runs on a tiny offscreen buffer and scales up hard.",
+    Component: PixelGooEffect,
+  },
+  {
+    id: "bioluminescent",
+    title: "Bioluminescent Plankton",
+    blurb: "Nocturnal particle bloom with glowing organisms and reactive pulse rings.",
+    tip: "Move cursor inside panel to create luminescent wakes.",
+    Component: BioluminescentEffect,
+  },
+  {
+    id: "heat-haze",
+    title: "Heat-Haze Mirage",
+    blurb: "Desert horizon with shimmering thermal bands and wavering atmosphere.",
+    tip: "Shimmer comes from stacked line warps, not displacement maps.",
+    Component: HeatHazeEffect,
+  },
+  {
+    id: "chromatic-caustics",
+    title: "Chromatic Caustics",
+    blurb: "Pool-light style caustic ribbons with drifting cyan and teal light wells.",
+    tip: "Watch upper layers fold through each other at different frequencies.",
+    Component: ChromaticCausticsEffect,
+  },
+  {
+    id: "circuit-pulse",
+    title: "Circuit Pulse Grid",
+    blurb: "Electric pulses race through a bent grid like a sci-fi motherboard.",
+    tip: "Each pulse lane respawns with new speed, hue, and direction.",
+    Component: CircuitPulseEffect,
+  },
+  {
+    id: "rain-window",
+    title: "Rainy Window Noir",
+    blurb: "Fast rain streaks over blurred neon city lights in a moody night scene.",
+    tip: "Foreground drops and deep bokeh run at different tempos.",
+    Component: RainWindowEffect,
+  },
+  {
+    id: "star-warp",
+    title: "Star Warp Tunnel",
+    blurb: "Depth-based star tunnel with pointer-steered vanishing point.",
+    tip: "Move cursor to bend the jump vector.",
+    Component: StarWarpEffect,
+  },
+];
 
-function getInitialTheme() {
-  const stored = window.localStorage.getItem("theme");
-  return THEMES.includes(stored) ? stored : "system";
+function readIdeaFromHash() {
+  const hash = window.location.hash.replace("#", "").trim();
+  return IDEAS.some((idea) => idea.id === hash) ? hash : IDEAS[0].id;
 }
 
 export default function App() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [activeIdeaId, setActiveIdeaId] = useState(readIdeaFromHash);
 
   useEffect(() => {
-    if (theme === "system") {
-      window.localStorage.removeItem("theme");
-    } else {
-      window.localStorage.setItem("theme", theme);
-    }
+    const onHashChange = () => {
+      setActiveIdeaId(readIdeaFromHash());
+    };
 
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]);
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (window.location.hash !== `#${activeIdeaId}`) {
+      window.history.replaceState(null, "", `#${activeIdeaId}`);
+    }
+  }, [activeIdeaId]);
+
+  const activeIdea = IDEAS.find((idea) => idea.id === activeIdeaId) || IDEAS[0];
+  const ActiveEffectComponent = activeIdea.Component;
 
   return (
-    <>
-      <HeaderWaterEffect />
+    <div className="app-shell">
+      <aside className="idea-nav">
+        <p className="eyebrow">quick-experiments</p>
+        <h1>Animation Concept Lab</h1>
+        <p className="nav-copy">One panel per concept. {IDEAS.length} directions. Pick a mood and iterate.</p>
 
-      <div className="container">
-        <header className="site-header">
-          <h1>Header Animation Clone</h1>
-          <p>
-            WebGL metaball/water effect copied from{" "}
-            <a href="https://lucumr.pocoo.org/about/" target="_blank" rel="noreferrer">
-              lucumr.pocoo.org/about/
-            </a>
-            .
-          </p>
+        <ol className="idea-list" aria-label="Animation idea pages">
+          {IDEAS.map((idea, index) => (
+            <li key={idea.id}>
+              <button
+                type="button"
+                className={`idea-button ${activeIdea.id === idea.id ? "is-active" : ""}`}
+                onClick={() => setActiveIdeaId(idea.id)}
+              >
+                <span className="idea-index">{String(index + 1).padStart(2, "0")}</span>
+                <span>{idea.title}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </aside>
+
+      <main className="idea-main">
+        <header className="idea-header">
+          <h2>{activeIdea.title}</h2>
+          <p>{activeIdea.blurb}</p>
         </header>
 
-        <section className="theme-switcher" aria-label="Theme selector">
-          {THEMES.map((option) => (
-            <button
-              key={option}
-              type="button"
-              data-theme={option}
-              className={theme === option ? "is-active" : ""}
-              onClick={() => setTheme(option)}
-            >
-              {option.charAt(0).toUpperCase() + option.slice(1)}
-            </button>
-          ))}
+        <section className="effect-stage" aria-label={`${activeIdea.title} demo`}>
+          <ActiveEffectComponent />
         </section>
 
-        <main className="body">
-          <p>Hover the blue header band to trigger the red accent blobs.</p>
-        </main>
-      </div>
-    </>
+        <section className="idea-footer">
+          <p>{activeIdea.tip}</p>
+          <a href={`#${activeIdea.id}`}>Permalink: #{activeIdea.id}</a>
+        </section>
+      </main>
+    </div>
   );
 }
