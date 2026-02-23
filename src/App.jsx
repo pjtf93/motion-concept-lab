@@ -4,13 +4,17 @@ import AuroraRibbonEffect from "./effects/AuroraRibbonEffect.jsx";
 import BioluminescentEffect from "./effects/BioluminescentEffect.jsx";
 import ChromaticCausticsEffect from "./effects/ChromaticCausticsEffect.jsx";
 import CircuitPulseEffect from "./effects/CircuitPulseEffect.jsx";
+import CloudChamberEffect from "./effects/CloudChamberEffect.jsx";
+import EmberSwarmEffect from "./effects/EmberSwarmEffect.jsx";
 import FerrofluidEffect from "./effects/FerrofluidEffect.jsx";
 import HeatHazeEffect from "./effects/HeatHazeEffect.jsx";
 import InkWaterEffect from "./effects/InkWaterEffect.jsx";
 import LucumrOriginalEffect from "./effects/LucumrOriginalEffect.jsx";
+import MatrixGlyphRainEffect from "./effects/MatrixGlyphRainEffect.jsx";
 import MoltenMetalEffect from "./effects/MoltenMetalEffect.jsx";
 import NeonPlasmaEffect from "./effects/NeonPlasmaEffect.jsx";
 import PixelGooEffect from "./effects/PixelGooEffect.jsx";
+import PrismKaleidoscopeEffect from "./effects/PrismKaleidoscopeEffect.jsx";
 import RainWindowEffect from "./effects/RainWindowEffect.jsx";
 import StarWarpEffect from "./effects/StarWarpEffect.jsx";
 import TopographicDunesEffect from "./effects/TopographicDunesEffect.jsx";
@@ -120,6 +124,34 @@ const IDEAS = [
     blurb: "Depth-based star tunnel with pointer-steered vanishing point.",
     tip: "Move cursor to bend the jump vector.",
     Component: StarWarpEffect,
+  },
+  {
+    id: "prism-kaleidoscope",
+    title: "Prism Kaleidoscope",
+    blurb: "Mirrored geometric shards rotating through neon prism gradients.",
+    tip: "Symmetry flips every other slice for kaleidoscope motion.",
+    Component: PrismKaleidoscopeEffect,
+  },
+  {
+    id: "ember-swarm",
+    title: "Ember Swarm",
+    blurb: "Hot ember particles ride convection currents through smoky darkness.",
+    tip: "Move cursor to drag heat focus and redirect embers.",
+    Component: EmberSwarmEffect,
+  },
+  {
+    id: "cloud-chamber",
+    title: "Moonlit Cloud Chamber",
+    blurb: "Layered moonlit cloud bands drifting at different atmospheric speeds.",
+    tip: "Lower layers move faster to fake depth.",
+    Component: CloudChamberEffect,
+  },
+  {
+    id: "matrix-glyph-rain",
+    title: "Matrix Glyph Rain",
+    blurb: "Neon glyph columns with fading trails on a dark terminal sky.",
+    tip: "Each column respawns with new speed and trail length.",
+    Component: MatrixGlyphRainEffect,
   },
 ];
 

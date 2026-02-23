@@ -55,3 +55,9 @@
 - Added new effect components: `ChromaticCausticsEffect.jsx`, `CircuitPulseEffect.jsx`, `RainWindowEffect.jsx`, `StarWarpEffect.jsx`.
 - Updated navigation panel behavior in `styles.css` with internal scroll for long concept lists (`max-height` + `overflow`).
 - Validated with `pnpm build` and Playwright screenshots for all four new routes.
+
+## session-2026-02-23T17:11:38+01:00
+- Added 4 additional concept pages/states in `src/App.jsx`: `#prism-kaleidoscope`, `#ember-swarm`, `#cloud-chamber`, `#matrix-glyph-rain`.
+- Added new effect components: `PrismKaleidoscopeEffect.jsx`, `EmberSwarmEffect.jsx`, `CloudChamberEffect.jsx`, `MatrixGlyphRainEffect.jsx`.
+- Updated import wiring and concept list metadata (title/blurb/tip) for the new routes.
+- Validated with `pnpm build` and Playwright screenshots for new routes.

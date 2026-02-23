@@ -98,3 +98,15 @@
   - Extended nav list and enabled internal nav scroll to keep UX usable with longer list.
 - **Files:** `src/App.jsx`, `src/effects/ChromaticCausticsEffect.jsx`, `src/effects/CircuitPulseEffect.jsx`, `src/effects/RainWindowEffect.jsx`, `src/effects/StarWarpEffect.jsx`, `styles.css`
 - **Validation commands:** `pnpm build`; `npx playwright screenshot http://127.0.0.1:4173/#chromatic-caustics /tmp/lucumr-ideas-caustics.png`; `npx playwright screenshot http://127.0.0.1:4173/#circuit-pulse /tmp/lucumr-ideas-circuit.png`; `npx playwright screenshot http://127.0.0.1:4173/#rain-window /tmp/lucumr-ideas-rain.png`; `npx playwright screenshot http://127.0.0.1:4173/#star-warp /tmp/lucumr-ideas-warp.png`
+
+## 2026-02-23 — Add another wave of concept animations
+- **Problem:** User requested even more animation pages after the 15-concept set.
+- **Root cause:** Catalog still limited for broad style exploration.
+- **Solution:**
+  - Added `#prism-kaleidoscope` (mirrored shard geometry + neon gradients).
+  - Added `#ember-swarm` (convection-driven ember particles with pointer heat focus).
+  - Added `#cloud-chamber` (moonlit layered cloud motion).
+  - Added `#matrix-glyph-rain` (glyph rain columns with terminal-style trails).
+  - Wired new imports + metadata in `App.jsx` so routes are directly selectable/permalinked.
+- **Files:** `src/App.jsx`, `src/effects/PrismKaleidoscopeEffect.jsx`, `src/effects/EmberSwarmEffect.jsx`, `src/effects/CloudChamberEffect.jsx`, `src/effects/MatrixGlyphRainEffect.jsx`
+- **Validation commands:** `pnpm build`; `npx playwright screenshot http://127.0.0.1:4173/#prism-kaleidoscope /tmp/lucumr-ideas-prism.png`; `npx playwright screenshot http://127.0.0.1:4173/#ember-swarm /tmp/lucumr-ideas-ember.png`; `npx playwright screenshot http://127.0.0.1:4173/#cloud-chamber /tmp/lucumr-ideas-cloud.png`; `npx playwright screenshot http://127.0.0.1:4173/#matrix-glyph-rain /tmp/lucumr-ideas-matrix.png`
