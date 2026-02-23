@@ -1,0 +1,125 @@
+:root {
+  --background-color: #ffffff;
+  --text-color: #1f1f1f;
+  --primary-color: #115ca1;
+  --secondary-color: #cd0e0e;
+  --header-color: #1b3156;
+  --border-color: #adbac7;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --background-color: #1b3156;
+  --text-color: #dce7f3;
+  --primary-color: #66b3ff;
+  --secondary-color: #ff6666;
+  --header-color: #96afda;
+  --border-color: #819bb4;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --background-color: #1b3156;
+    --text-color: #dce7f3;
+    --primary-color: #66b3ff;
+    --secondary-color: #ff6666;
+    --header-color: #96afda;
+    --border-color: #819bb4;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+}
+
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  background: var(--background-color);
+  color: var(--text-color);
+  font-family: "Merriweather", Georgia, serif;
+}
+
+.header-image {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+}
+
+.header-image canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 800px) {
+  .header-image {
+    height: 100px;
+  }
+}
+
+.container {
+  width: min(960px, 100%);
+  margin: 38px auto;
+  padding: 0 40px;
+}
+
+.site-header h1 {
+  margin: 0 0 12px;
+  color: var(--header-color);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 600;
+}
+
+.site-header p {
+  margin: 0 0 18px;
+  font-size: 1rem;
+}
+
+a {
+  color: var(--primary-color);
+}
+
+a:hover {
+  color: var(--secondary-color);
+}
+
+.theme-switcher {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.theme-switcher button {
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.theme-switcher button:hover,
+.theme-switcher button.is-active {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.body {
+  max-width: 58ch;
+}
