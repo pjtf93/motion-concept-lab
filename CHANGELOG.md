@@ -61,3 +61,13 @@
 - Added new effect components: `PrismKaleidoscopeEffect.jsx`, `EmberSwarmEffect.jsx`, `CloudChamberEffect.jsx`, `MatrixGlyphRainEffect.jsx`.
 - Updated import wiring and concept list metadata (title/blurb/tip) for the new routes.
 - Validated with `pnpm build` and Playwright screenshots for new routes.
+
+## session-2026-02-23T17:21:15+01:00
+- Added 4 more concept pages/states in `src/App.jsx`: `#synthwave-grid`, `#liquid-marble`, `#radar-sweep`, `#paper-cut-waves`.
+- Added new effect components: `SynthwaveGridEffect.jsx`, `LiquidMarbleEffect.jsx`, `RadarSweepEffect.jsx`, `PaperCutWavesEffect.jsx`.
+- Updated concept metadata and route wiring for new ideas.
+- Validated with `pnpm build` and Playwright screenshots for each new route.
+
+## session-2026-02-24T18:19:00+01:00
+- Renamed package identifier in `package.json` to `motion-concept-lab` for public repo naming.
+- Prepared standalone publish flow for `lucumr-website` as a public GitHub repository.

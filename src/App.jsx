@@ -10,13 +10,17 @@ import FerrofluidEffect from "./effects/FerrofluidEffect.jsx";
 import HeatHazeEffect from "./effects/HeatHazeEffect.jsx";
 import InkWaterEffect from "./effects/InkWaterEffect.jsx";
 import LucumrOriginalEffect from "./effects/LucumrOriginalEffect.jsx";
+import LiquidMarbleEffect from "./effects/LiquidMarbleEffect.jsx";
 import MatrixGlyphRainEffect from "./effects/MatrixGlyphRainEffect.jsx";
 import MoltenMetalEffect from "./effects/MoltenMetalEffect.jsx";
 import NeonPlasmaEffect from "./effects/NeonPlasmaEffect.jsx";
+import PaperCutWavesEffect from "./effects/PaperCutWavesEffect.jsx";
 import PixelGooEffect from "./effects/PixelGooEffect.jsx";
 import PrismKaleidoscopeEffect from "./effects/PrismKaleidoscopeEffect.jsx";
+import RadarSweepEffect from "./effects/RadarSweepEffect.jsx";
 import RainWindowEffect from "./effects/RainWindowEffect.jsx";
 import StarWarpEffect from "./effects/StarWarpEffect.jsx";
+import SynthwaveGridEffect from "./effects/SynthwaveGridEffect.jsx";
 import TopographicDunesEffect from "./effects/TopographicDunesEffect.jsx";
 
 const IDEAS = [
@@ -152,6 +156,34 @@ const IDEAS = [
     blurb: "Neon glyph columns with fading trails on a dark terminal sky.",
     tip: "Each column respawns with new speed and trail length.",
     Component: MatrixGlyphRainEffect,
+  },
+  {
+    id: "synthwave-grid",
+    title: "Synthwave Sunset Grid",
+    blurb: "Retro sunset horizon and perspective neon floor racing into the distance.",
+    tip: "The lane lines are time-shifted to fake forward motion.",
+    Component: SynthwaveGridEffect,
+  },
+  {
+    id: "liquid-marble",
+    title: "Liquid Marble",
+    blurb: "Iridescent marbling ribbons flowing like ink suspended in resin.",
+    tip: "Each stripe runs its own multi-frequency warp stack.",
+    Component: LiquidMarbleEffect,
+  },
+  {
+    id: "radar-sweep",
+    title: "Radar Sweep",
+    blurb: "Green scope sweep with pulsing blips that flare under the scan cone.",
+    tip: "Blips brighten only when angularly close to the sweep beam.",
+    Component: RadarSweepEffect,
+  },
+  {
+    id: "paper-cut-waves",
+    title: "Paper Cut Waves",
+    blurb: "Layered cutout-style hills with handcrafted edge shadows and parallax drift.",
+    tip: "Layer speeds increase toward the foreground for depth.",
+    Component: PaperCutWavesEffect,
   },
 ];
 

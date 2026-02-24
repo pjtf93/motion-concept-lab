@@ -110,3 +110,25 @@
   - Wired new imports + metadata in `App.jsx` so routes are directly selectable/permalinked.
 - **Files:** `src/App.jsx`, `src/effects/PrismKaleidoscopeEffect.jsx`, `src/effects/EmberSwarmEffect.jsx`, `src/effects/CloudChamberEffect.jsx`, `src/effects/MatrixGlyphRainEffect.jsx`
 - **Validation commands:** `pnpm build`; `npx playwright screenshot http://127.0.0.1:4173/#prism-kaleidoscope /tmp/lucumr-ideas-prism.png`; `npx playwright screenshot http://127.0.0.1:4173/#ember-swarm /tmp/lucumr-ideas-ember.png`; `npx playwright screenshot http://127.0.0.1:4173/#cloud-chamber /tmp/lucumr-ideas-cloud.png`; `npx playwright screenshot http://127.0.0.1:4173/#matrix-glyph-rain /tmp/lucumr-ideas-matrix.png`
+
+## 2026-02-23 — Add third wave of concept animations
+- **Problem:** User asked to keep expanding the concept catalog.
+- **Root cause:** Even after 19 pages, there was room for broader stylistic coverage (retro/futurist/UI-instrument/paper-cut looks).
+- **Solution:**
+  - Added `#synthwave-grid` (retro horizon + animated perspective lanes).
+  - Added `#liquid-marble` (multi-frequency marbling ribbons).
+  - Added `#radar-sweep` (scope cone + pulsing blips).
+  - Added `#paper-cut-waves` (layered cutout hills with parallax motion).
+  - Wired imports and metadata in `App.jsx` so all new routes are selectable/permalinked.
+- **Files:** `src/App.jsx`, `src/effects/SynthwaveGridEffect.jsx`, `src/effects/LiquidMarbleEffect.jsx`, `src/effects/RadarSweepEffect.jsx`, `src/effects/PaperCutWavesEffect.jsx`
+- **Validation commands:** `pnpm build`; `npx playwright screenshot http://127.0.0.1:4173/#synthwave-grid /tmp/lucumr-ideas-synthwave.png`; `npx playwright screenshot http://127.0.0.1:4173/#liquid-marble /tmp/lucumr-ideas-marble.png`; `npx playwright screenshot http://127.0.0.1:4173/#radar-sweep /tmp/lucumr-ideas-radar.png`; `npx playwright screenshot http://127.0.0.1:4173/#paper-cut-waves /tmp/lucumr-ideas-paper.png`
+
+## 2026-02-24 — Publish subdirectory as standalone public repo
+- **Problem:** Needed a public GitHub repo containing only `lucumr-website`, not the full monorepo.
+- **Root cause:** Project currently lives as a subdirectory inside a larger repository.
+- **Solution:**
+  - Kept local folder structure unchanged.
+  - Renamed package name to `motion-concept-lab` for public identity.
+  - Prepared to publish with `git subtree split --prefix=lucumr-website` and push split history to new public repo.
+- **Files:** `package.json`, `CHANGELOG.md`, `solved-problems.md`
+- **Validation commands:** `pnpm build`; `git subtree split --prefix=lucumr-website`
