@@ -71,3 +71,15 @@
 ## session-2026-02-24T18:19:00+01:00
 - Renamed package identifier in `package.json` to `motion-concept-lab` for public repo naming.
 - Prepared standalone publish flow for `lucumr-website` as a public GitHub repository.
+
+## session-2026-02-24T18:34:49+01:00
+- Added Cloudflare Workers deployment config: `wrangler.toml` + `worker.js` (static asset worker binding `ASSETS`).
+- Added deploy scripts in `package.json`: `cf:dev`, `deploy:dry`, `deploy`.
+- Added `wrangler` dev dependency and updated lockfile.
+- Deployed to Workers successfully via `pnpm run deploy`.
+- Active Workers URL: `https://motion-concept-lab.pjtf93.workers.dev`.
+
+## session-2026-02-25T10:51:27+01:00
+- Added `README.md` with project overview, stack, local dev, Cloudflare deploy flow, route catalog, and extension guide.
+- Updated `.gitignore` to ignore `.wrangler/` local state.
+- Prepared commit + push flow for public repo sync.

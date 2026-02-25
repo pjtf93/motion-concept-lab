@@ -132,3 +132,24 @@
   - Prepared to publish with `git subtree split --prefix=lucumr-website` and push split history to new public repo.
 - **Files:** `package.json`, `CHANGELOG.md`, `solved-problems.md`
 - **Validation commands:** `pnpm build`; `git subtree split --prefix=lucumr-website`
+
+## 2026-02-24 — Publish site to Cloudflare Workers
+- **Problem:** Needed production hosting for the concept lab on Cloudflare Workers.
+- **Root cause:** Project had no Workers runtime config or deploy pipeline.
+- **Solution:**
+  - Added `wrangler.toml` with Workers name, module entrypoint, and static assets binding.
+  - Added `worker.js` that serves built static assets from `env.ASSETS`.
+  - Added scripts and dependency wiring in `package.json` (`cf:dev`, `deploy:dry`, `deploy`, `wrangler`).
+  - Built and deployed with `pnpm run deploy`.
+  - Resolved deploy command collision (`pnpm deploy` vs script) by using `pnpm run deploy`.
+- **Files:** `wrangler.toml`, `worker.js`, `package.json`, `pnpm-lock.yaml`, `CHANGELOG.md`, `solved-problems.md`
+- **Validation commands:** `pnpm deploy:dry`; `pnpm run deploy`; `wrangler deployments list --name motion-concept-lab`
+
+## 2026-02-25 — Add public-facing README + publish hygiene
+- **Problem:** Public repo lacked onboarding docs and had local Wrangler state risk.
+- **Root cause:** No `README.md` had been added after split publishing; `.wrangler/` not ignored locally.
+- **Solution:**
+  - Added `README.md` with live URL, stack, setup, deployment, scripts, and all route IDs.
+  - Updated `.gitignore` to ignore `.wrangler/`.
+- **Files:** `README.md`, `.gitignore`, `CHANGELOG.md`, `solved-problems.md`
+- **Validation commands:** `pnpm build`
